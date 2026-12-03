@@ -75,11 +75,18 @@ docs/07-compute.md      预算表（数字全部来自 src/ledger/compute_budget
 ## 5. 现在能跑什么
 
 ```bash
-bash tests/run.sh all          # G1 全绿：账本自洽 + 测量器有判别力 + 文档不漂移
+bash tests/run.sh all          # G1 全绿 + G0-1 全绿：6 passed, 0 failed
+python3 tests/gate/g0_01_harness_sanity.py   # 零模型证明 harness 有判别力（<2s）
 python3 src/ledger/compute_budget.py       # 算力账（人读）
 python3 src/ledger/compute_budget.py --json # 算力账（机器读）
 python3 src/metric/rho.py --composed 58 --dense30 78 --dense-eq 49   # 验收判决
 ```
 
-**已验证的只有三件事**：账目算术自洽、测量器能判别、文档数字不漂移。
-"组合能不能打过等算力稠密 3.87B"——零数据。下一关是 G2：在 6×20M 上测 oracle 路由天花板。
+**已验证的只有四件事**：账目算术自洽、测量器能判别、文档数字不漂移、**harness 有判别力**
+（oracle 100% / random 25.3% / 位置策略 25.0% / 垃圾 0%）。
+
+**未验证**：真实模型分数是否校准（G0-2 阻塞于 0.5B checkpoint）；
+"组合能不能打过等算力稠密 3.87B"——零数据。
+
+下一关：G2 在 6×20M 上测 oracle 路由天花板（M2 本机可跑）。
+G0-2 与 G2 的架构选型可并行，但 G2 的生产实验要等 G0-2 绿。
